@@ -89,8 +89,8 @@ cmake -DCMAKE_BUILD_TYPE=Debug \
       -DENABLE_SANITIZE=OFF \
       "${projectdir}" || exit 1
 
-# 编译三个单测目标
-make -j"$(nproc)" deepin-movie-test deepin-movie-platform-test ut_dmr-test || exit 1
+# 编译四个单测目标
+make -j"$(nproc)" deepin-movie-test deepin-movie-platform-test ut_dmr-test slider_bug384255_test || exit 1
 
 # 测试媒体资产不入库（.gitignore，见 tests/assets/gen_assets.sh），由 ffmpeg 现场合成。
 # CI 的 source_sync 步骤执行 git clean -fdx 会把它们删掉，资产缺失会导致播放类用例
@@ -281,6 +281,7 @@ run_suite() {  # $4=runner数组名
 run_chunked_suite "deepin-movie"          "deepin-movie-test"          "${projectdir}/tests/deepin-movie"          "report_deepin-movie"          "${RUNNER_MOVIE[@]}"
 run_chunked_suite "deepin-movie-platform" "deepin-movie-platform-test" "${projectdir}/tests/deepin-movie-platform" "report_deepin-movie-platform" "${RUNNER_UI[@]}"
 run_suite "ut_dmr-test" "ut_dmr-test" "report_dmr-test.xml" "${RUNNER_UI[@]}"
+run_suite "slider-bug384255" "slider_bug384255_test" "report_slider_bug384255.xml" "${RUNNER_UI[@]}"
 
 workdir="${build_path}"
 
